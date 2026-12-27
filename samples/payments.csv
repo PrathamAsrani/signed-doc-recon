@@ -1,0 +1,5 @@
+provider,provider_account,acquirer,provider_reference,type,created_at,currency,amount,fee,order_reference
+stripe,acct_demo,stripe,pi_inv-1011_1,capture,2026-11-12T10:00:00+00:00,EUR,12105.60,0,INV-1011
+stripe,acct_demo,stripe,pi_inv-1025_1,capture,2026-11-20T10:00:00+00:00,EUR,4000.00,0,INV-1025
+stripe,acct_demo,stripe,pi_re-1012_1,capture,2026-11-10T10:00:00+00:00,EUR,8232.00,0,RE-1012
+stripe,acct_demo,stripe,pi_inv-1017_1,capture,2026-11-20T10:00:00+00:00,EUR,3000.00,0,INV-1017

@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Know whether a bill can be paid, before you pay it</title><style>
+@page{size:A4;margin:0}*{box-sizing:border-box;margin:0}
+body{font:10.5pt/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif;color:#1c2430;-webkit-print-color-adjust:exact}
+.p{width:210mm;height:296.5mm;padding:19mm 19mm 15mm;page-break-after:always;position:relative;overflow:hidden}.p:last-child{page-break-after:auto}
+h1{font-size:27pt;line-height:1.14;letter-spacing:-.02em;margin-bottom:5mm}h2{font-size:18pt;line-height:1.2;letter-spacing:-.01em;margin-bottom:4mm}h3{font-size:11.5pt;margin:6mm 0 2mm}
+p{margin-bottom:3mm;max-width:160mm}.lead{font-size:12.5pt;color:#3c4857}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm}th,td{text-align:left;vertical-align:top;padding:2.2mm 3mm 2.2mm 0;border-bottom:1px solid #d9dee5}th{font-size:9pt;color:#5a6675;font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.f{position:absolute;left:19mm;right:19mm;bottom:9mm;font-size:8pt;color:#5a6675;display:flex;justify-content:space-between}
+a{color:#0b57a4;text-decoration:none}ol,ul{padding-left:5mm}li{margin-bottom:1.8mm}
+code,pre{font:9pt/1.55 Menlo,monospace}pre{background:#f3f5f8;padding:3.5mm 4mm;border-radius:2mm;margin:2mm 0 4mm;white-space:pre-wrap}
+.ok{color:#0a6b45;font-weight:600}.no{color:#a3243b;font-weight:600}.ck{color:#96500a;font-weight:600}
+img{width:80%;display:block;border:1px solid #d9dee5;border-radius:2mm}.s{font-size:9pt;color:#5a6675}
+svg text{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+</style></head><body>
+<section class="p"><h1>Know whether a bill can be paid, before you pay it</h1>
+<p class="lead">A prototype for Payrails that reads bills from email and PDFs in the background, checks them against payments, and tells a person: pay, don't pay, or check first.</p>
+<p class="s">By Pratham Asrani, December 2026. Independent work, not affiliated with Payrails. All documents in it are invented.</p>
+<h2 style="margin-top:10mm">The issue</h2>
+<p>Payrails already matches orders, payments and settlements. But the reason a payment is right or wrong is often in a document that isn't one of those sources.</p>
+<table><tr><th style="width:44%">What finance sees</th><th>What the document says</th></tr>
+<tr><td>€12,105.60 arrived for a €12,480.00 invoice</td><td>"3% discount if paid within 14 days." The payment is complete.</td></tr>
+<tr><td>A €4,000.00 bill is waiting to be paid</td><td>The signature line is blank. Nobody agreed to it.</td></tr>
+<tr><td>€20,000.00 was paid on a contract</td><td>An amendment on page 2 lowered it to €16,500.00.</td></tr></table>
+<p>Today a person has to find the email, open the PDF and compare it by hand.</p>
+<h3>Where this fits at Payrails</h3>
+<ul><li><a href="https://docs.payrails.com/docs/analytics-and-reporting/upload-files">Self-serve file upload</a> accepts CSV files only, according to the public docs.</li>
+<li><a href="https://docs.payrails.com/docs/analytics-and-reporting/reports/reconciliation-records">Reconciliation records</a> come from three sources: acquirer, provider and order. A signed document is not one of them.</li>
+<li><a href="https://www.payrails.com/fee-monitoring">Fee Monitoring</a> already turns PDFs and email attachments from providers into data. This does the same for the bills themselves.</li></ul>
+<p class="s" style="margin-top:4mm">Based on public pages read on 27 December 2026. Payrails may have more internally.</p>
+<div class="f"><span>Bill check for Payrails</span><span>1</span></div></section>
+
+<section class="p"><h2>The solution</h2>
+<p>It watches a mailbox or folder. For every new bill it sends one of three answers, as a notification or when someone asks while paying.</p>
+<table><tr><th style="width:24%">Answer</th><th>When</th><th style="width:38%">Example notification</th></tr>
+<tr><td class="ok">Can be paid</td><td>Signed, every quote found in the PDF, no payment yet</td><td>INV-1022, EUR 910.00: signed, and no payment found yet</td></tr>
+<tr><td class="no">Do not pay</td><td>Already paid, or not signed</td><td>INV-1025, EUR 4000.00: the document is not signed</td></tr>
+<tr><td class="ck">Check first</td><td>Anything the rules can't fully explain</td><td>INV-1017, EUR 6000.00: part of the agreed amount is still open</td></tr></table>
+<p>The dashboard is for manual checks. It shows the exact line each amount came from, and the person decides.</p>
+<img src="dashboard.png" alt="Dashboard with one bill that can be paid and one that was already paid">
+<h3>Why it can be trusted</h3>
+<ul><li><b>The model only reads.</b> Plain code makes every money decision, so the same facts always give the same answer.</li>
+<li><b>Every fact needs a quote.</b> If the quoted text isn't in the PDF, a person gets the document.</li>
+<li><b>It can't move money.</b> It never pays or approves, and it opens the mailbox read-only.</li></ul>
+<div class="f"><span>Bill check for Payrails</span><span>2</span></div></section>
+
+<section class="p"><h2>The full flow in Payrails</h2>
+<p>The blue steps work today in the prototype. The dashed steps are the proposed connections to Payrails and need its team.</p>
+<svg viewBox="0 0 680 560" width="100%" style="margin:3mm 0 2mm" role="img" aria-label="Flow from bill to payment">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#5a6675"/></marker>
+<style>.b{fill:#e8f1fb;stroke:#0b57a4;stroke-width:1.3}.d{fill:#fff;stroke:#5a6675;stroke-width:1.3;stroke-dasharray:5 4}.t{font-size:13.5px;font-weight:600;fill:#1c2430}.u{font-size:11.5px;fill:#465263}.l{stroke:#5a6675;stroke-width:1.3;fill:none;marker-end:url(#a)}</style></defs>
+<rect class="b" x="10" y="10" width="310" height="62" rx="7"/><text class="t" x="26" y="36">1. Bill arrives</text><text class="u" x="26" y="56">Email attachment, folder or upload</text>
+<rect class="d" x="370" y="10" width="300" height="62" rx="7"/><text class="t" x="386" y="36">Payments from Payrails</text><text class="u" x="386" y="56">Today: a CSV. Next: reconciliation records</text>
+<path class="l" d="M165 72V102"/>
+<rect class="b" x="10" y="104" width="310" height="62" rx="7"/><text class="t" x="26" y="130">2. Read the terms</text><text class="u" x="26" y="150">Amount, currency, signature, discount</text>
+<path class="l" d="M165 166V196"/>
+<rect class="b" x="10" y="198" width="310" height="62" rx="7"/><text class="t" x="26" y="224">3. Check every quote</text><text class="u" x="26" y="244">Is this text really in the PDF?</text>
+<path class="l" d="M165 260V290"/>
+<rect class="b" x="10" y="292" width="310" height="62" rx="7"/><text class="t" x="26" y="318">4. Compare with payments</text><text class="u" x="26" y="338">Paid already? Is every cent explained?</text>
+<path class="l" d="M520 72V323H324"/>
+<path class="l" d="M165 354V384"/>
+<rect class="b" x="10" y="386" width="310" height="62" rx="7"/><text class="t" x="26" y="412">5. Notify and show</text><text class="u" x="26" y="432">Can be paid, do not pay, or check first</text>
+<path class="l" d="M320 417H366"/>
+<rect class="b" x="370" y="386" width="300" height="62" rx="7"/><text class="t" x="386" y="412">6. A person decides</text><text class="u" x="386" y="432">In the dashboard, next to the quoted line</text>
+<path class="l" d="M165 448V486"/><path class="l" d="M520 448V486"/>
+<rect class="d" x="10" y="488" width="310" height="62" rx="7"/><text class="t" x="26" y="514">Orders file to Payrails</text><text class="u" x="26" y="534">CSV is ready. The API upload is next</text>
+<rect class="d" x="370" y="488" width="300" height="62" rx="7"/><text class="t" x="386" y="514">Payout screen in Payrails</text><text class="u" x="386" y="534">Show the answer before a payout is sent</text>
+</svg>
+<h3>What Payrails would connect</h3>
+<table><tr><th style="width:34%">Connection</th><th>What it gives</th></tr>
+<tr><td>Reconciliation records in</td><td>Live payments instead of a CSV file</td></tr>
+<tr><td>Orders file out, by FileUpload API</td><td>Settled bills become part of the merchant's order data</td></tr>
+<tr><td>Payout screen</td><td>The answer appears at the moment of paying</td></tr>
+<tr><td><code>manually_reconciled</code> records</td><td>Past human decisions become test cases</td></tr></table>
+<div class="f"><span>Bill check for Payrails</span><span>3</span></div></section>
+
+<section class="p"><h2>Business impact</h2>
+<table><tr><th style="width:22%">For</th><th>What changes</th><th style="width:36%">What to measure in a pilot</th></tr>
+<tr><td><b>CFO</b></td><td>Fewer wrong or double payments, and fewer open items at month-end</td><td>Bad payments stopped, and open items at close</td></tr>
+<tr><td><b>CTO</b></td><td>One small service with no access to move money, and readers that can be swapped</td><td>Cost and time per document</td></tr>
+<tr><td><b>Head of Data</b></td><td>A new, checked data source, tested before every release</td><td>Wrong automatic matches</td></tr>
+<tr><td><b>Payrails</b></td><td>A reason for merchants to run bills and payouts in one place</td><td>Merchants using it each week</td></tr></table>
+<p><b>What the time could be worth.</b> An example, not a measurement: 1,000 bills a month at 5 minutes each is 83 hours. If half need no person, about 42 hours a month come back. A pilot would replace these assumptions with real numbers.</p>
+<h3>Evidence so far</h3>
+<p>30 invented bills with known answers: German and Swiss number formats, amended contracts, late discounts, double payments, blank signatures, and a PDF that tries to trick the model.</p>
+<table><tr><th>Reader</th><th class="n">Wrong automatic matches</th><th class="n">Amounts right</th><th class="n">Decisions right</th></tr>
+<tr><td>Simple text rules, for comparison</td><td class="n no">2</td><td class="n">24 of 29</td><td class="n">24 of 30</td></tr>
+<tr><td>Claude Opus 5.6, same result in two runs</td><td class="n ok">0</td><td class="n">29 of 29</td><td class="n">30 of 30</td></tr></table>
+<p>The first number matters most. A bill sent to a person costs minutes; a wrong match puts an error in the books.</p>
+<h3>What it does not do yet</h3>
+<ul><li>It has not been tested on real bills, a real mailbox or a Payrails account.</li>
+<li>It does not check the supplier's bank details, so "can be paid" is not fraud protection.</li>
+<li>It sees that a signature is filled in, not who signed.</li>
+<li>Scanned PDFs without text always go to a person.</li></ul>
+<div class="f"><span>Bill check for Payrails</span><span>4</span></div></section>
+
+<section class="p"><h2>Try it</h2>
+<p>Code: <a href="https://github.com/PrathamAsrani/signed-doc-recon">github.com/PrathamAsrani/signed-doc-recon</a>. One script installs everything, creates sample bills and runs the tests. It needs macOS or Linux, and <a href="https://docs.astral.sh/uv/">uv</a>.</p>
+<pre>git clone https://github.com/PrathamAsrani/signed-doc-recon
+cd signed-doc-recon
+./setup.sh --start</pre>
+<h3>Or let an agent do it</h3>
+<p>Open the folder in Claude Code or another coding agent and paste this. The repo's <code>AGENTS.md</code> tells it what to do.</p>
+<pre>Set this project up by following AGENTS.md, then open the dashboard
+and show me the sample bills.</pre>
+<h3>Run it in the background</h3>
+<pre>uv run docrecon watch samples --payments samples/payments.csv
+uv run docrecon check INV-1017 --payments samples/payments.csv</pre>
+<p>The first command keeps watching and notifies on the Mac, or in Slack if you add a webhook. The second answers while you are paying.</p>
+<h2 style="margin-top:11mm">Proposed next step: a pilot with one merchant</h2>
+<ol><li><b>Label 200 real bills</b> together with the merchant's finance team.</li>
+<li><b>Run in shadow mode for 4 weeks.</b> It gives answers, but nobody acts on them yet.</li>
+<li><b>Connect it to Payrails</b> only if there were zero wrong automatic matches.</li></ol>
+<h3>Questions for Payrails</h3>
+<ul><li>How often is a discrepancy explained by a document the platform never sees?</li>
+<li>Which documents do merchants send your team today, and how?</li>
+<li>Where must customer documents be processed and stored?</li></ul>
+<div class="f"><span>Bill check for Payrails</span><span>5</span></div></section></body></html>
